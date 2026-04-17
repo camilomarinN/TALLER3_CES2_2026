@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Resultado del punto ' + ${NumeralPunto}">Resultado</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        ul { list-style-type: disc; padding-left: 20px; }
+        li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<h1 th:text="'Resultado del punto ' + ${NumeralPunto}">Resultado</h1>
+
+<ul th:if="${resultado != null}">
+    <li th:each="linea : ${resultado}" th:text="${linea}"></li>
+</ul>
+
+<div th:if="${coach != null}">
+    <h2>
+        Coach: <span th:text="${coach.getNombre() + ' ' + coach.getCategoria() + ' ' + coach.getEquipo()}"></span>
+    </h2>
+    <ul>
+        <li th:each="linea : ${coach.mostrarJugadoresConKda()}" th:text="${linea}"></li>
+    </ul>
+</div>
+<a th:href="@{/}">regresar</a>
+</body>
+</html>
